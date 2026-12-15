@@ -33,7 +33,7 @@ If you change the standard library version, update it in both `validate.ps1` (`$
 
 ### Pull request reports
 
-PR validation updates a single bot comment with the toolkit version and the status of validation, evaluation, and requirement verification. Warnings are included even when the checks pass; full output is available in the validation run's artifacts. The same comment then reports OpenSysML: its version and either a success message or its validation findings, the values that did not evaluate and the requirement results. This also supports fork PRs, subject to the repository's workflow-approval settings.
+PR validation updates a single bot comment with the toolkit version and the status of validation, evaluation, and requirement verification. The toolkit result reflects its own job, independently of the overall workflow result. Warnings are included even when the checks pass; full output is available in the validation run's artifacts. The same comment then reports OpenSysML: its version and either a success message or its validation findings, the values that did not evaluate and the requirement results. This also supports fork PRs, subject to the repository's workflow-approval settings.
 
 CI checks, evaluates, and verifies the models; it does not export model JSON.
 
