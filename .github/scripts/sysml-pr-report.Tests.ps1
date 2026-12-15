@@ -24,8 +24,8 @@ $script:data = @{
         'requirements.txt' = ''; 'requirements.stderr' = ''
     }
 }
-$script:toolkitJob = @{ name = 'Validate and evaluate SysML model'; conclusion = 'success'; steps = @() }
-$script:currentToolkitJob = @{ name = 'Validate, evaluate, and verify SysML model'; conclusion = 'success'; steps = @() }
+$script:toolkitJob = @{ name = 'Validate, evaluate, and verify SysML model'; conclusion = 'success'; steps = @() }
+$script:legacyToolkitJob = @{ name = 'Validate and evaluate SysML model'; conclusion = 'success'; steps = @() }
 $script:openSysMLJob = @{
     name = 'Validate and evaluate SysML model with OpenSysML'; conclusion = 'failure'
     steps = @(@{ name = 'Enforce validation and requirements'; conclusion = 'failure' })
@@ -39,8 +39,6 @@ $run.conclusion = 'failure'
 $body = New-Comment $run $data '' @($toolkitJob, $openSysMLJob)
 Assert ($body.Contains('All checks passed.') -and -not $body.Contains('Checks failed.') -and
     -not $body.Contains('Enforce validation and requirements')) 'OpenSysML failure does not fail toolkit'
-$body = New-Comment $run $data '' @($currentToolkitJob, $openSysMLJob)
-Assert ($body.Contains('All checks passed.') -and -not $body.Contains('Checks failed.')) 'current toolkit job name is recognized'
 $body = New-Comment $run $data '' @($legacyToolkitJob, $openSysMLJob)
 Assert ($body.Contains('All checks passed.') -and -not $body.Contains('Checks failed.')) 'legacy toolkit job name is recognized'
 $failedToolkitJob = @{ name = $toolkitJob.name; conclusion = 'failure'; steps = @(@{ name = 'Upload report'; conclusion = 'failure' }) }
