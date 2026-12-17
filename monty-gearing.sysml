@@ -26,7 +26,7 @@ package rock {
                     attribute :>> toothCount = 14;
                 }
                 part :>> outputGear {
-                    attribute :>> toothCount = 38;
+                    attribute :>> toothCount = 40;
                 }
             }
             part secondaryTransmissionStage : TransmissionStage {
