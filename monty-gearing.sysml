@@ -63,7 +63,7 @@ package rock {
             attribute :>> side = "driver";
         }
         part rightportaKnuckle :> portaKnuckle {
-            attribute :>> side = "driver";
+            attribute :>> side = "passenger";
         }
 
         ref part wheels : Wheel[2];
