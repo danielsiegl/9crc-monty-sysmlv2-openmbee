@@ -68,7 +68,8 @@ package rock {
 
         ref part wheels : Wheel[2];
         part motor[1] {
-            attribute maxRPM : ISQSpaceTime::AngularFrequencyValue = (30000 / 60) [second ^ -1];
+            // rotational frequency in revolutions per second (ISO 80000-3 item 3-17.2), not angular frequency in rad/s
+            attribute maxRPM : ISQ::FrequencyValue = (30000 / 60) [second ^ -1];
         }
     }
 
