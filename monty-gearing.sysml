@@ -63,12 +63,13 @@ package rock {
             attribute :>> side = "driver";
         }
         part rightportaKnuckle :> portaKnuckle {
-            attribute :>> side = "driver";
+            attribute :>> side = "passenger";
         }
 
         ref part wheels : Wheel[2];
         part motor[1] {
-            attribute maxRPM : ISQSpaceTime::AngularFrequencyValue = (30000 / 60) [second ^ -1];
+            // rotational frequency in revolutions per second (ISO 80000-3 item 3-17.2), not angular frequency in rad/s
+            attribute maxRPM : ISQ::FrequencyValue = (30000 / 60) [second ^ -1];
         }
     }
 
@@ -78,19 +79,19 @@ package rock {
     }
 
     part def Crawler {
-        part frontAxel : AxleAssembly {
+        part frontAxle : AxleAssembly {
             part :>> wheels :> Crawler::wheels;
         }
-        part rearAxel : AxleAssembly {
+        part rearAxle : AxleAssembly {
             part :>> wheels :> Crawler::wheels;
         }
-        // single-valued wheel size: a chain through wheels[4] / frontAxel.wheels[2]
+        // single-valued wheel size: a chain through wheels[4] / frontAxle.wheels[2]
         // is a collection and evaluates to <indeterminate>, so bind every wheel to this
         attribute wheelDiameter : ISQ::LengthValue = 4.75 [USCustomaryUnits::inch];
         part wheels : Wheel[4] {
             attribute :>> diameter = wheelDiameter;
         }
-        attribute axleSpeed : ISQ::SpeedValue = frontAxel.motor.maxRPM / frontAxel.overallRatio * wheelDiameter * rock::pi;
+        attribute axleSpeed : ISQ::SpeedValue = frontAxle.motor.maxRPM / frontAxle.overallRatio * wheelDiameter * rock::pi;
     }
 }
 
@@ -100,18 +101,18 @@ package requirements {
     private import ScalarValues::Real;
     private import rock::Crawler;
     requirement <'REQ-SPD-001'> speedLimits {
-        doc /*The vehicle shall be able to achieve a maximum speed between [minimalAchiveableTopSpeed] and [maximalPermittedTopSpeed]"*/
+        doc /*The vehicle shall be able to achieve a maximum speed between [minimalAchievableTopSpeed] and [maximalPermittedTopSpeed].*/
         subject vehicle : Crawler;
 
-        attribute minimalAchiveableTopSpeed : ISQ::SpeedValue = 5 [mph];
+        attribute minimalAchievableTopSpeed : ISQ::SpeedValue = 5 [mph];
         attribute maximalPermittedTopSpeed : ISQ::SpeedValue = 20 [mph];
 
         assert constraint {
-            minimalAchiveableTopSpeed <= maximalPermittedTopSpeed
+            minimalAchievableTopSpeed <= maximalPermittedTopSpeed
         }
 
         require constraint vehicleTopSpeed {
-            vehicle.axleSpeed > minimalAchiveableTopSpeed and vehicle.axleSpeed < maximalPermittedTopSpeed
+            vehicle.axleSpeed > minimalAchievableTopSpeed and vehicle.axleSpeed < maximalPermittedTopSpeed
         }
     }
     requirement <'REQ-SPD-002'> gearRatioLimit {
@@ -134,5 +135,5 @@ package requirements {
     part crawler : Crawler;
 
     assert satisfy speedLimits by crawler;
-    assert satisfy gearRatioLimit by crawler.frontAxel;
+    assert satisfy gearRatioLimit by crawler.frontAxle;
 }
