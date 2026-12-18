@@ -79,19 +79,19 @@ package rock {
     }
 
     part def Crawler {
-        part frontAxel : AxleAssembly {
+        part frontAxle : AxleAssembly {
             part :>> wheels :> Crawler::wheels;
         }
-        part rearAxel : AxleAssembly {
+        part rearAxle : AxleAssembly {
             part :>> wheels :> Crawler::wheels;
         }
-        // single-valued wheel size: a chain through wheels[4] / frontAxel.wheels[2]
+        // single-valued wheel size: a chain through wheels[4] / frontAxle.wheels[2]
         // is a collection and evaluates to <indeterminate>, so bind every wheel to this
         attribute wheelDiameter : ISQ::LengthValue = 4.75 [USCustomaryUnits::inch];
         part wheels : Wheel[4] {
             attribute :>> diameter = wheelDiameter;
         }
-        attribute axleSpeed : ISQ::SpeedValue = frontAxel.motor.maxRPM / frontAxel.overallRatio * wheelDiameter * rock::pi;
+        attribute axleSpeed : ISQ::SpeedValue = frontAxle.motor.maxRPM / frontAxle.overallRatio * wheelDiameter * rock::pi;
     }
 }
 
@@ -135,5 +135,5 @@ package requirements {
     part crawler : Crawler;
 
     assert satisfy speedLimits by crawler;
-    assert satisfy gearRatioLimit by crawler.frontAxel;
+    assert satisfy gearRatioLimit by crawler.frontAxle;
 }

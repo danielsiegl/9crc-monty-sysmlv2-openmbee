@@ -762,7 +762,7 @@ jobs:
       OPENSYSML_EXPRESSIONS: |
         rock::AxleAssembly::transmission.transmissionRatio
         rock::AxleAssembly::overallRatio
-        rock::Crawler::frontAxel.overallRatio
+        rock::Crawler::frontAxle.overallRatio
         rock::Crawler::axleSpeed
 
     steps:
